@@ -1,348 +1,385 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
 <title>Thogaru Legacy</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{background:#10243e;text-align:center;padding:24px;border-bottom:2px solid #d6ad5d}
-h1{color:#e7bd65;margin:0}
-main{max-width:700px;margin:20px auto;padding:14px}
-.card{background:#10243e;padding:18px;border-radius:14px;margin-bottom:16px}
-input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:16px}
-input,select{background:white;color:#111;border:1px solid #aaa}
-button{background:#d6ad5d;color:#101a29;border:0;font-weight:bold}
-button:disabled{opacity:.5}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tabs button{background:#263d58;color:white}
-.tabs button.active{background:#d6ad5d;color:#101a29}
-.small{font-size:13px;color:#c4cede}
-.file{padding:12px;border-bottom:1px solid #52647c;overflow-wrap:anywhere}
-.hidden{display:none}
+body{margin:0;background:#101b35;color:white;font-family:Arial,sans-serif}
+header{padding:24px;background:#172544;border-bottom:1px solid #40516e}
+.brand{color:#e9c779;font-size:25px;font-weight:bold}
+.tagline{color:#b8c5dc;margin-top:7px;font-size:13px}
+main{max-width:750px;margin:auto;padding:18px}
+.card,.file{background:#203253;border:1px solid #40516e;border-radius:13px;padding:17px;margin:14px 0}
+input,select{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #40516e;background:#172544;color:white}
+button{background:#e9c779;color:#172544;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;margin:5px 3px;cursor:pointer}
+.secondary{background:#40516e;color:white}
+.danger{background:#a94444;color:white}
+.muted,small{color:#b8c5dc}
+.status{background:#172544;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:#203253;border:1px solid #40516e;border-radius:12px;padding:17px;text-align:center;cursor:pointer}
+.item .emoji{font-size:28px}
+.file{overflow-wrap:anywhere}
+.file img,.file video{width:100%;max-height:230px;object-fit:contain;margin-top:10px}
+footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>THOGARU LEGACY</h1>
-<p>Our Family • Our Memories • Our Legacy</p>
+<div class="brand">☁ THOGARU LEGACY</div>
+<div class="tagline">Your Digital World. Your Legacy.</div>
 </header>
 
 <main>
-<section id="auth" class="card">
-<h2>Family Login</h2>
+<section id="authSection" class="card">
+<h2>Family Login 🔐</h2>
+<p class="muted">Welcome to your family storage.</p>
+<input id="fullName" placeholder="Full name (new accounts only)">
 <input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<input id="fullname" placeholder="Full name (new account)">
+<input id="password" type="password" placeholder="Password (minimum 8 characters)">
 <button onclick="login()">Login</button>
-<button onclick="signup()">Create Family Account</button>
-<p id="authMessage" class="small"></p>
+<button class="secondary" onclick="signup()">Create Family Account</button>
+<div id="authMessage" class="status">Please log in or create an account.</div>
 </section>
 
-<section id="app" class="hidden">
+<section id="appSection" class="hidden">
 <div class="card">
-<h2 id="welcome">My Family Storage</h2>
-<p id="status" class="small"></p>
-<button onclick="logout()">Logout</button>
+<h2>Welcome to Your Vault 👋</h2>
+<p id="welcome" class="muted"></p>
+<div id="accountStatus" class="status"></div>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
 
-<div id="uploadArea" class="card hidden">
-<h2>Upload Files</h2>
-<label>Category</label>
+<section id="memberSection" class="hidden">
+<div class="card">
+<h3>My Storage ☁️</h3>
+<h2 id="fileCount">0 Files</h2>
+<small>Family cloud storage</small>
+</div>
+
+<h3>My Categories</h3>
+<div class="grid">
+<div class="item" onclick="setFilter('photos')"><div class="emoji">📸</div>Photos</div>
+<div class="item" onclick="setFilter('videos')"><div class="emoji">🎬</div>Videos</div>
+<div class="item" onclick="setFilter('documents')"><div class="emoji">📄</div>Documents</div>
+<div class="item" onclick="setFilter('all')"><div class="emoji">📁</div>All Files</div>
+</div>
+
+<div class="card">
+<h3>Upload Your Files</h3>
+<input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+<label>File category</label>
 <select id="category">
 <option value="photos">Photos</option>
 <option value="videos">Videos</option>
 <option value="documents">Documents</option>
 </select>
-
-<label>File visibility</label>
+<label>Visibility</label>
 <select id="visibility">
 <option value="family">Family Shared</option>
-<option value="private">Private</option>
+<option value="private">Private (Only Me)</option>
 </select>
-
-<input id="fileInput" type="file" multiple>
-<button id="uploadButton" onclick="uploadFiles()">Upload to Cloud</button>
-<p id="uploadMessage" class="small"></p>
+<button id="uploadBtn" onclick="uploadFiles()">Upload to Cloud</button>
+<div id="uploadMessage" class="status">Choose files to upload.</div>
+<small>Maximum 50 MB per file in this version, subject to your Supabase bucket limits.</small>
 </div>
 
-<div class="card">
-<h2>My Family Files</h2>
-<div class="tabs">
-<button class="active" onclick="showFiles('all',this)">All Files</button>
-<button onclick="showFiles('photos',this)">Photos</button>
-<button onclick="showFiles('videos',this)">Videos</button>
-<button onclick="showFiles('documents',this)">Documents</button>
-</div>
-<div id="fileList" class="small">Your files will appear here.</div>
-<button onclick="loadFiles()">Refresh Files</button>
-</div>
+<h3>My Files</h3>
+<input id="search" placeholder="Search files..." oninput="renderFiles()">
+<div id="fileList">Loading files...</div>
+<button class="secondary" onclick="loadFiles()">Refresh Files</button>
+</section>
+
+<section id="pendingSection" class="card hidden">
+<h3>Account Pending Approval ⏳</h3>
+<p>Your account is waiting for administrator approval.</p>
+<p class="muted">You can upload and view files after approval.</p>
+</section>
+
+<section id="adminSection" class="card hidden">
+<h3>Admin Dashboard 👑</h3>
+<div id="memberList">Loading members...</div>
+<button class="secondary" onclick="loadMembers()">Refresh Members</button>
+</section>
 </section>
 </main>
 
+<footer>© 2026 Thogaru Legacy · Your Digital World. Your Legacy.</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://qqikyxychhosddphyscz.supabase.co";
+const SUPABASE_KEY="sb_publishable_JRu7P5hE_Q4Yjqh0utwGtg_S7AA79nt";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = "https://qqikyxychhosddphyscz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_JRu7P5hE_Q4Yjqh0utwGtg_S7AA79nt";
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null;
+let profile=null;
+let allFiles=[];
+let currentFilter="all";
 
-let currentUser = null;
-let currentFiles = [];
-let currentFilter = "all";
+const $=id=>document.getElementById(id);
+function msg(id,text){$(id).textContent=text}
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
 
-function msg(id, text) {
-  document.getElementById(id).textContent = text;
+async function signup(){
+ const name=$("fullName").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!name||!email||password.length<8){
+  msg("authMessage","Enter your name, email and a password of at least 8 characters.");
+  return;
+ }
+ msg("authMessage","Creating account...");
+ const {data,error}=await db.auth.signUp({
+  email,password,options:{data:{full_name:name}}
+ });
+ if(error){msg("authMessage",error.message);return}
+ if(data.session){await loadAccount(data.user)}
+ else{msg("authMessage","Account created. Confirm your email, then log in.")}
 }
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    msg("authMessage", "Enter email and password.");
-    return;
-  }
-
-  msg("authMessage", "Signing in...");
-  const { error } = await db.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    msg("authMessage", error.message);
-    return;
-  }
-
-  await checkSession();
+async function login(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){msg("authMessage","Enter email and password.");return}
+ msg("authMessage","Logging in...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg("authMessage",error.message);return}
+ await loadAccount(data.user);
 }
 
-async function signup() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const fullname = document.getElementById("fullname").value.trim();
-
-  if (!email || !password || !fullname) {
-    msg("authMessage", "Enter your name, email and password.");
-    return;
-  }
-
-  if (password.length < 8) {
-    msg("authMessage", "Password must be at least 8 characters.");
-    return;
-  }
-
-  msg("authMessage", "Creating account...");
-
-  const { error } = await db.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name: fullname } }
-  });
-
-  if (error) {
-    msg("authMessage", error.message);
-    return;
-  }
-
-  msg("authMessage", "Account created. Check your email if confirmation is required. Admin approval is needed before uploading.");
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;profile=null;allFiles=[];
+ hide("appSection");show("authSection");
+ msg("authMessage","You have logged out.");
 }
 
-async function checkSession() {
-  const { data, error } = await db.auth.getSession();
-
-  if (error || !data.session) {
-    currentUser = null;
-    document.getElementById("auth").classList.remove("hidden");
-    document.getElementById("app").classList.add("hidden");
-    return;
-  }
-
-  currentUser = data.session.user;
-  await showApp();
+async function loadAccount(user){
+ currentUser=user;
+ hide("authSection");show("appSection");
+ hide("memberSection");hide("pendingSection");hide("adminSection");
+ msg("accountStatus","Checking account...");
+ const {data,error}=await db.from("family_profiles")
+  .select("*").eq("id",user.id).maybeSingle();
+ if(error||!data){
+  msg("accountStatus",error?error.message:"Profile not found. Contact administrator.");
+  return;
+ }
+ profile=data;
+ $("welcome").textContent=data.full_name||user.email;
+ if(data.approval_status!=="approved"){
+  msg("accountStatus","Account status: "+data.approval_status);
+  show("pendingSection");
+  return;
+ }
+ msg("accountStatus","Approved family member · "+data.role);
+ show("memberSection");
+ if(data.role==="admin"){
+  show("adminSection");
+  loadMembers();
+ }
+ await loadFiles();
 }
 
-async function showApp() {
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-
-  const { data: profile, error } = await db
-    .from("family_profiles")
-    .select("full_name, role, approval_status")
-    .eq("id", currentUser.id)
-    .maybeSingle();
-
-  if (error || !profile) {
-    msg("status", "Profile error: " + (error?.message || "Profile not found"));
-    document.getElementById("uploadArea").classList.add("hidden");
-    return;
-  }
-
-  document.getElementById("welcome").textContent =
-    "Welcome, " + (profile.full_name || "Family Member");
-
-  if (profile.approval_status !== "approved") {
-    msg("status", "Your account is " + profile.approval_status + ". Please contact the family administrator for approval.");
-    document.getElementById("uploadArea").classList.add("hidden");
-    return;
-  }
-
-  msg("status", "Approved family member • " + profile.role);
-  document.getElementById("uploadArea").classList.remove("hidden");
-  await loadFiles();
+async function checkSession(){
+ const {data}=await db.auth.getSession();
+ if(data.session) await loadAccount(data.session.user);
 }
-
-async function logout() {
-  await db.auth.signOut();
-  currentUser = null;
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("auth").classList.remove("hidden");
-}
-
-async function uploadFiles() {
-  if (!currentUser) return;
-
-  const files = Array.from(document.getElementById("fileInput").files);
-  if (!files.length) {
-    msg("uploadMessage", "Please select at least one file.");
-    return;
-  }
-
-  const bucket = document.getElementById("category").value;
-  const visibility = document.getElementById("visibility").value;
-  const button = document.getElementById("uploadButton");
-
-  button.disabled = true;
-  let uploaded = 0;
-
-  for (const file of files) {
-    if (file.size > 50 * 1024 * 1024) {
-      msg("uploadMessage", file.name + " is over the 50 MB limit. Skipped.");
-      continue;
-    }
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = currentUser.id + "/" + visibility + "/" +
-      crypto.randomUUID() + "_" + safeName;
-
-    msg("uploadMessage", "Uploading " + file.name + "...");
-
-    const { error: uploadError } = await db.storage
-      .from(bucket)
-      .upload(path, file, {
-        contentType: file.type || "application/octet-stream",
-        upsert: false
-      });
-
-    if (uploadError) {
-      msg("uploadMessage", "Upload failed: " + uploadError.message);
-      continue;
-    }
-
-    const { error: recordError } = await db
-      .from("legacy_files")
-      .insert({
-        uploaded_by: currentUser.id,
-        file_name: file.name,
-        bucket_name: bucket,
-        file_path: path,
-        visibility: visibility
-      });
-
-    if (recordError) {
-      await db.storage.from(bucket).remove([path]);
-      msg("uploadMessage", "File record failed: " + recordError.message);
-      continue;
-    }
-
-    uploaded++;
-  }
-
-  button.disabled = false;
-  document.getElementById("fileInput").value = "";
-  msg("uploadMessage", uploaded + " file(s) uploaded successfully.");
-  await loadFiles();
-}
-
-function showFiles(filter, button) {
-  currentFilter = filter;
-
-  document.querySelectorAll(".tabs button").forEach(b =>
-    b.classList.remove("active")
-  );
-  button.classList.add("active");
-
-  renderFiles();
-}
-
-function renderFiles() {
-  const list = document.getElementById("fileList");
-  list.replaceChildren();
-
-  const files = currentFiles.filter(file =>
-    currentFilter === "all" || file.bucket_name === currentFilter
-  );
-
-  if (!files.length) {
-    list.textContent = "No files found.";
-    return;
-  }
-
-  files.forEach(file => {
-    const item = document.createElement("div");
-    item.className = "file";
-
-    const name = document.createElement("div");
-    name.textContent = file.file_name;
-
-    const info = document.createElement("div");
-    info.className = "small";
-    info.textContent = file.bucket_name + " • " + file.visibility;
-
-    const link = document.createElement("a");
-    link.textContent = "Open file";
-    link.href = "#";
-    link.onclick = async event => {
-      event.preventDefault();
-
-      const { data, error } = await db.storage
-        .from(file.bucket_name)
-        .createSignedUrl(file.file_path, 3600);
-
-      if (error) {
-        alert("Cannot open file: " + error.message);
-        return;
-      }
-
-      window.open(data.signedUrl, "_blank");
-    };
-
-    item.append(name, info, link);
-    list.appendChild(item);
-  });
-}
-
-async function loadFiles() {
-  if (!currentUser) return;
-
-  msg("fileList", "Loading files...");
-
-  const { data, error } = await db
-    .from("legacy_files")
-    .select("file_name, bucket_name, file_path, visibility, created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    msg("fileList", "Could not load files: " + error.message);
-    return;
-  }
-
-  currentFiles = data || [];
-  renderFiles();
-}
-
 checkSession();
+  async function uploadFiles(){
+ if(!currentUser || !profile || profile.approval_status!=="approved"){
+  msg("uploadMessage","Your account is not approved.");
+  return;
+ }
+
+ const selected=$("fileInput").files;
+ const bucket=$("category").value;
+ const visibility=$("visibility").value;
+
+ if(!selected.length){
+  msg("uploadMessage","Please choose at least one file.");
+  return;
+ }
+
+ $("uploadBtn").disabled=true;
+
+ for(const file of selected){
+  if(file.size>50*1024*1024){
+   msg("uploadMessage",file.name+" is larger than 50 MB. Skipped.");
+   continue;
+  }
+
+  msg("uploadMessage","Uploading "+file.name+"...");
+
+  const path=currentUser.id+"/"+visibility+"/"+crypto.randomUUID()+"_"+file.name;
+
+  const {error:uploadError}=await db.storage
+   .from(bucket)
+   .upload(path,file,{upsert:false});
+
+  if(uploadError){
+   msg("uploadMessage","Upload failed: "+uploadError.message);
+   continue;
+  }
+
+  const {error:recordError}=await db.from("legacy_files").insert({
+   uploaded_by:currentUser.id,
+   file_name:file.name,
+   bucket_name:bucket,
+   file_path:path,
+   visibility:visibility
+  });
+
+  if(recordError){
+   await db.storage.from(bucket).remove([path]);
+   msg("uploadMessage","File record failed: "+recordError.message);
+   continue;
+  }
+
+  msg("uploadMessage",file.name+" uploaded successfully!");
+ }
+
+ $("fileInput").value="";
+ $("uploadBtn").disabled=false;
+ await loadFiles();
+}
+
+function setFilter(type){
+ currentFilter=type;
+ renderFiles();
+}
+
+async function loadFiles(){
+ if(!currentUser)return;
+
+ $("fileList").textContent="Loading files...";
+
+ const {data,error}=await db.from("legacy_files")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("fileList").textContent="Could not load files: "+error.message;
+  return;
+ }
+
+ allFiles=data||[];
+ $("fileCount").textContent=allFiles.length+" Files";
+ await renderFiles();
+}
+
+async function renderFiles(){
+ const list=$("fileList");
+ list.innerHTML="";
+
+ const term=$("search").value.toLowerCase();
+
+ const filtered=allFiles.filter(file=>{
+  const category=currentFilter==="all"||file.bucket_name===currentFilter;
+  return category && file.file_name.toLowerCase().includes(term);
+ });
+
+ if(!filtered.length){
+  list.textContent="No files found.";
+  return;
+ }
+
+ for(const file of filtered){
+  const box=document.createElement("div");
+  box.className="file";
+
+  const title=document.createElement("strong");
+  title.textContent="📁 "+file.file_name;
+  box.appendChild(title);
+
+  const info=document.createElement("p");
+  info.className="muted";
+  info.textContent=file.bucket_name+" · "+
+   (file.visibility==="family"?"Family Shared":"Private");
+  box.appendChild(info);
+
+  const {data,error}=await db.storage
+   .from(file.bucket_name)
+   .createSignedUrl(file.file_path,3600);
+
+  if(!error && data){
+   const url=data.signedUrl;
+
+   if(file.bucket_name==="photos"){
+    const img=document.createElement("img");
+    img.src=url;
+    img.alt=file.file_name;
+    box.appendChild(img);
+   }else if(file.bucket_name==="videos"){
+    const video=document.createElement("video");
+    video.src=url;
+    video.controls=true;
+    box.appendChild(video);
+   }
+
+   const open=document.createElement("a");
+   open.href=url;
+   open.target="_blank";
+   open.rel="noopener";
+   open.textContent="Open / Download";
+   open.style.display="inline-block";
+   open.style.color="#e9c779";
+   open.style.margin="12px";
+   box.appendChild(open);
+  }else{
+   const warning=document.createElement("p");
+   warning.textContent="File link unavailable: "+(error?.message||"Unknown error");
+   box.appendChild(warning);
+  }
+
+  if(file.uploaded_by===currentUser.id){
+   const del=document.createElement("button");
+   del.className="danger";
+   del.textContent="Delete My File";
+   del.onclick=()=>deleteFile(file);
+   box.appendChild(del);
+  }
+
+  list.appendChild(box);
+ }
+}
+
+async function deleteFile(file){
+ if(!confirm("Are you sure you want to delete "+file.file_name+"?"))return;
+
+ const {error:storageError}=await db.storage
+  .from(file.bucket_name)
+  .remove([file.file_path]);
+
+ if(storageError){
+  alert("Storage deletion failed: "+storageError.message);
+  return;
+ }
+
+ const {error}=await db.from("legacy_files")
+  .delete()
+  .eq("id",file.id)
+  .eq("uploaded_by",currentUser.id);
+
+ if(error){
+  alert("File record deletion failed: "+error.message);
+  return;
+ }
+
+ alert("File deleted.");
+ await loadFiles();
+}
+
+async function loadMembers(){
+ $("memberList").textContent=
+  "Admin account detected. Family approval controls will be enabled after secure admin database permissions are configured.";
+}
 </script>
 </body>
 </html>
