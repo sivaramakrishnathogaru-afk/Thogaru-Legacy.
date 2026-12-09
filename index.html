@@ -62,13 +62,13 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 </div>
 
 <h3>My Categories</h3>
-<div class="grid">
+<div class="grid" id="categoryGrid">
 <div class="item" onclick="setFilter('photos')"><div class="emoji">📸</div>Photos</div>
 <div class="item" onclick="setFilter('videos')"><div class="emoji">🎬</div>Videos</div>
 <div class="item" onclick="setFilter('documents')"><div class="emoji">📄</div>Documents</div>
 <div class="item" onclick="setFilter('all')"><div class="emoji">📁</div>All Files</div>
 </div>
-<div class="card">
+<div class="card id=uploadCard">
 <h3>Upload Your Files</h3>
 <input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
 <label>File category</label>
@@ -86,10 +86,12 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 <div id="uploadMessage" class="status">Choose files to upload.</div>
 <small>Maximum 50 MB per file in this version, subject to your Supabase bucket limits.</small>
 </div>
-<h3>My Files</h3>
-<input id="search" placeholder="Search files..." oninput="renderFiles()">
-<div id="fileList">Loading files...</div>
-<button class="secondary" onclick="loadFiles()">Refresh Files</button>
+<section id="categoryView" class="card hidden">
+  <button class="secondary" onclick="showCategories()">← Back to Categories</button>
+  <h3 id="categoryTitle">All Files</h3>
+  <input id="search" placeholder="Search files..." oninput="renderFiles()">
+  <div id="fileList">Loading files...</div>
+  <button class="secondary" onclick="loadFiles()">Refresh Files</button>
 </section>
 
 <section id="pendingSection" class="card hidden">
@@ -241,10 +243,31 @@ checkSession();
  $("uploadBtn").disabled=false;
  await loadFiles();
 }
-
 function setFilter(type){
  currentFilter=type;
+
+ const titles={
+  photos:"📸 Photos",
+  videos:"🎬 Videos",
+  documents:"📄 Documents",
+  all:"📁 All Files"
+ };
+
+ $("categoryTitle").textContent=titles[type]||"My Files";
+ hide("categoryGrid");
+ hide("uploadCard");
+ show("categoryView");
+ $("search").value="";
  renderFiles();
+ $("categoryView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showCategories(){
+ currentFilter="all";
+ hide("categoryView");
+ show("categoryGrid");
+ show("uploadCard");
+ $("search").value="";
 }
 
 async function loadFiles(){
