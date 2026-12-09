@@ -68,7 +68,6 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 <div class="item" onclick="setFilter('documents')"><div class="emoji">📄</div>Documents</div>
 <div class="item" onclick="setFilter('all')"><div class="emoji">📁</div>All Files</div>
 </div>
-
 <div class="card">
 <h3>Upload Your Files</h3>
 <input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
@@ -87,7 +86,6 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 <div id="uploadMessage" class="status">Choose files to upload.</div>
 <small>Maximum 50 MB per file in this version, subject to your Supabase bucket limits.</small>
 </div>
-
 <h3>My Files</h3>
 <input id="search" placeholder="Search files..." oninput="renderFiles()">
 <div id="fileList">Loading files...</div>
@@ -99,7 +97,6 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 <p>Your account is waiting for administrator approval.</p>
 <p class="muted">You can upload and view files after approval.</p>
 </section>
-
 <section id="adminSection" class="card hidden">
 <h3>Admin Dashboard 👑</h3>
 <div id="memberList">Loading members...</div>
@@ -107,25 +104,20 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 </section>
 </section>
 </main>
-
 <footer>© 2026 Thogaru Legacy · Your Digital World. Your Legacy.</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://qqikyxychhosddphyscz.supabase.co";
 const SUPABASE_KEY="sb_publishable_JRu7P5hE_Q4Yjqh0utwGtg_S7AA79nt";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let currentUser=null;
 let profile=null;
 let allFiles=[];
 let currentFilter="all";
-
 const $=id=>document.getElementById(id);
 function msg(id,text){$(id).textContent=text}
 function show(id){$(id).classList.remove("hidden")}
 function hide(id){$(id).classList.add("hidden")}
-
 async function signup(){
  const name=$("fullName").value.trim();
  const email=$("email").value.trim();
