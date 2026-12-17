@@ -307,8 +307,13 @@ const filtered=allFiles.filter(file=>{
   const bucket=(file.bucket_name||"").toLowerCase();
   const visibility=(file.visibility||"").toLowerCase();
 
-  const category =
-    currentFilter==="all" ||
+ const category =
+  currentFilter==="private"
+    ? visibility==="private" && file.uploaded_by===currentUser.id
+    : currentFilter==="all"
+      ? visibility==="family"
+      : bucket===currentFilter.toLowerCase() &&
+        visibility==="family";
     (currentFilter==="private"
       ? visibility==="private" && file.uploaded_by===currentUser.id
       : bucket===currentFilter.toLowerCase() &&
