@@ -66,8 +66,16 @@ footer{text-align:center;padding:25px;color:#b8c5dc;font-size:12px}
 <div class="item" onclick="setFilter('photos')"><div class="emoji">📸</div>Photos</div>
 <div class="item" onclick="setFilter('videos')"><div class="emoji">🎬</div>Videos</div>
 <div class="item" onclick="setFilter('documents')"><div class="emoji">📄</div>Documents</div>
-<div class="item" onclick="setFilter('all')"><div class="emoji">📁</div>All Files</div>
+<div class="item" onclick="setFilter('all')"><div class="emoji">📁</div>Family Files</div>
 </div>
+
+<div class="grid">
+  <div class="item" onclick="setFilter('private')">
+    <div class="emoji">🔒</div>
+    My Private Folder
+  </div>
+</div>
+
 <div class="card" id="uploadCard">
 <h3>Upload Your Files</h3>
 <input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
