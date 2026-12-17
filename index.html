@@ -303,10 +303,20 @@ async function renderFiles(){
 
  const term=$("search").value.toLowerCase();
 
- const filtered=allFiles.filter(file=>{
-  const category=currentFilter==="all"||file.bucket_name===currentFilter;
-  return category && file.file_name.toLowerCase().includes(term);
- });
+const filtered=allFiles.filter(file=>{
+  const bucket=(file.bucket_name||"").toLowerCase();
+  const visibility=(file.visibility||"").toLowerCase();
+
+  const category =
+    currentFilter==="all" ||
+    (currentFilter==="private"
+      ? visibility==="private" && file.uploaded_by===currentUser.id
+      : bucket===currentFilter.toLowerCase() &&
+        (visibility==="family" || file.uploaded_by===currentUser.id));
+
+  return category &&
+    (file.file_name||"").toLowerCase().includes(term);
+});
 
  if(!filtered.length){
   list.textContent="No files found.";
