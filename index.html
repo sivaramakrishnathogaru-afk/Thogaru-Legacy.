@@ -326,12 +326,12 @@ async function renderFiles(){
   if(!error && data){
    const url=data.signedUrl;
 
-   if(file.bucket_name==="photos"){
+   if((file.bucket_name||"").toLowerCase()==="photos"){
     const img=document.createElement("img");
     img.src=url;
     img.alt=file.file_name;
     box.appendChild(img);
-   }else if(file.bucket_name==="videos"){
+  }else if((file.bucket_name||"").toLowerCase()==="videos"){
     const video=document.createElement("video");
     video.src=url;
     video.controls=true;
